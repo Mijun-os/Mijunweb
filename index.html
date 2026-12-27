@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MijunWorkshop — personal portfolio for 3D modelling, CAD drafting and Unity game development.">
+  <title>MijunWorkshop | Design. Model. Create.</title>
+  <style>
+    :root {
+      --bg: #0b0d12; --panel: #121722; --panel2: #171e2b; --line: #263142;
+      --text: #edf2f8; --muted: #9aa8ba; --accent: #71e0c0; --accent2: #8ea8ff;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+    .nav { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(16px); background: rgba(11,13,18,.82); border-bottom: 1px solid rgba(255,255,255,.07); }
+    .nav-inner { height: 76px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.2rem; }
+    .brand span { color: var(--accent); }
+    .links { display: flex; gap: 28px; color: var(--muted); font-size: .92rem; }
+    .links a:hover { color: var(--accent); }
+    .menu { display: none; background: none; border: 1px solid var(--line); color: var(--text); padding: 8px 12px; border-radius: 10px; }
+    .hero { padding: 104px 0 90px; position: relative; overflow: hidden; }
+    .hero:before { content:""; position:absolute; width:540px; height:540px; right:-100px; top:-170px; background: radial-gradient(circle, rgba(113,224,192,.14), transparent 67%); pointer-events:none; }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .18em; font-size: .75rem; font-weight: 800; }
+    h1 { font-size: clamp(3rem, 7vw, 5.7rem); line-height: .99; letter-spacing: -.065em; max-width: 850px; margin: 22px 0; }
+    h1 em { color: var(--accent); font-style: normal; }
+    .lead { max-width: 660px; color: var(--muted); font-size: 1.13rem; }
+    .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 34px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 19px; border-radius: 10px; font-weight: 750; border: 1px solid var(--line); transition: .2s; }
+    .btn.primary { background: var(--accent); color: #07110f; border-color: var(--accent); }
+    .btn:hover { transform: translateY(-2px); }
+    .btn.secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .hero-meta { display:flex; gap:26px; flex-wrap:wrap; margin-top:58px; color:var(--muted); font-size:.88rem; }
+    .hero-meta b { color:var(--text); display:block; font-size:1.02rem; }
+    section { padding: 82px 0; border-top: 1px solid rgba(255,255,255,.06); }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:24px; margin-bottom:34px; }
+    h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing:-.05em; line-height:1.1; margin:10px 0 0; }
+    .section-note { color:var(--muted); max-width:440px; margin:0; }
+    .grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:18px; }
+    .card { background:linear-gradient(145deg, var(--panel2), var(--panel)); border:1px solid var(--line); border-radius:18px; padding:25px; min-height:230px; transition:.25s; }
+    .card:hover { transform:translateY(-5px); border-color:rgba(113,224,192,.55); }
+    .icon { width:46px; height:46px; display:grid; place-items:center; border-radius:13px; background:rgba(113,224,192,.1); color:var(--accent); font-size:1.35rem; margin-bottom:24px; }
+    h3 { margin:0 0 9px; font-size:1.2rem; }
+    .card p { color:var(--muted); margin:0; font-size:.95rem; }
+    .tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+    .tag { color:#c6d1df; background:#202a39; border:1px solid #2c394b; border-radius:100px; padding:5px 10px; font-size:.75rem; }
+    .projects { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+    .project { overflow:hidden; border:1px solid var(--line); border-radius:18px; background:var(--panel); }
+    .project-art { height:220px; display:grid; place-items:center; position:relative; overflow:hidden; background:linear-gradient(135deg,#172435,#10151e); }
+    .project-art:before,.project-art:after { content:""; position:absolute; border:1px solid rgba(113,224,192,.32); transform:rotate(-28deg); width:260px; height:150px; border-radius:24px; }
+    .project-art:after { transform:rotate(28deg); border-color:rgba(142,168,255,.28); }
+    .project-art span { z-index:1; font-size:3.3rem; filter:drop-shadow(0 10px 25px rgba(0,0,0,.5)); }
+    .project-body { padding:22px; }
+    .project-body p { color:var(--muted); margin:0; }
+    .placeholder { color:#718096; font-size:.75rem; margin-top:12px; }
+    .about { display:grid; grid-template-columns:1.1fr .9fr; gap:45px; align-items:center; }
+    .about-copy p { color:var(--muted); }
+    .quote { padding:28px; border-left:3px solid var(--accent); background:var(--panel); border-radius:0 14px 14px 0; color:#dbe5ef; font-size:1.15rem; }
+    .stats { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .stat { padding:22px; background:var(--panel); border:1px solid var(--line); border-radius:14px; }
+    .stat strong { display:block; font-size:1.6rem; color:var(--accent); }
+    .stat span { color:var(--muted); font-size:.85rem; }
+    .contact-box { display:grid; grid-template-columns:1fr 1fr; gap:35px; padding:34px; background:linear-gradient(135deg,#17212e,#111720); border:1px solid var(--line); border-radius:20px; }
+    .contact-box p { color:var(--muted); }
+    .contact-links { display:flex; flex-direction:column; gap:12px; justify-content:center; }
+    .contact-link { padding:14px 16px; border:1px solid var(--line); border-radius:11px; color:#dce6f1; }
+    .contact-link:hover { border-color:var(--accent); color:var(--accent); }
+    footer { padding:28px 0; color:#748196; font-size:.85rem; }
+    footer .wrap { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    @media(max-width:800px) { .grid{grid-template-columns:1fr;} .about,.contact-box{grid-template-columns:1fr;} .section-head{display:block;} .section-note{margin-top:14px;} }
+    @media(max-width:620px) { .wrap{width:min(100% - 28px,var(--max));} .links{display:none; position:absolute; top:76px; left:0; right:0; padding:20px; background:#10151e; flex-direction:column; gap:16px; border-bottom:1px solid var(--line);} .links.open{display:flex;} .menu{display:block;} .hero{padding:76px 0 66px;} section{padding:65px 0;} .projects{grid-template-columns:1fr;} .hero-meta{gap:18px;} }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#home">Mijun<span>Workshop</span>.</a>
+      <nav class="links" id="navLinks">
+        <a href="#about">About</a><a href="#skills">What I Do</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      </nav>
+      <button class="menu" id="menuBtn" aria-label="Toggle navigation">Menu</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home" style="border:0">
+      <div class="wrap">
+        <div class="eyebrow">Personal portfolio · Singapore</div>
+        <h1>Design.<br><em>Model.</em><br>Create.</h1>
+        <p class="lead">Welcome to MijunWorkshop — a place where technical drafting, 3D modelling and game development come together. I enjoy turning ideas into practical models and creative digital experiences.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore my work <span>↗</span></a>
+          <a class="btn secondary" href="#contact">Get in touch</a>
+        </div>
+        <div class="hero-meta">
+          <div><b>CAD Drafting</b>Technical design & drawings</div>
+          <div><b>3D Modelling</b>From concept to model</div>
+          <div><b>Unity</b>Learning through creation</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap about">
+        <div class="about-copy">
+          <div class="eyebrow">A little about me</div>
+          <h2>Curiosity drives<br>every creation.</h2>
+          <p>I am an AutoCAD drafter based in Singapore with an interest in design, engineering and digital creation. Outside of work, I enjoy building 3D models and exploring how ideas can become interactive experiences.</p>
+          <p>MijunWorkshop is my personal space to document what I make, share what I learn and keep developing my skills — one project at a time.</p>
+        </div>
+        <div class="quote">“I believe every good project starts with an idea, grows through practice, and becomes better with every iteration.”</div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">Areas of interest</div><h2>What I do</h2></div>
+          <p class="section-note">A mix of technical skills and creative interests, with plenty more to explore.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="icon">⌘</div><h3>CAD Drafting</h3>
+            <p>Creating and refining technical drawings with attention to dimensions, details and manufacturing requirements.</p>
+            <div class="tags"><span class="tag">AutoCAD</span><span class="tag">2D drawings</span><span class="tag">Technical design</span></div>
+          </article>
+          <article class="card">
+            <div class="icon">◇</div><h3>3D Modelling</h3>
+            <p>Turning concepts and real-world components into clear, practical 3D models for design and visualisation.</p>
+            <div class="tags"><span class="tag">Fusion 360</span><span class="tag">STEP</span><span class="tag">3D design</span></div>
+          </article>
+          <article class="card">
+            <div class="icon">✧</div><h3>Unity Game Development</h3>
+            <p>Exploring game development and learning to build interactive worlds, mechanics and small playable experiences.</p>
+            <div class="tags"><span class="tag">Unity</span><span class="tag">Game design</span><span class="tag">Learning</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">Selected work</div><h2>Projects & experiments</h2></div>
+          <p class="section-note">A growing collection. Replace these sample cards with your own project images, descriptions and files.</p>
+        </div>
+        <div class="projects">
+          <article class="project">
+            <div class="project-art"><span>▱</span></div>
+            <div class="project-body"><h3>CAD Drafting Projects</h3><p>Technical drawings, layouts and drafting exercises.</p><div class="placeholder">Portfolio entry · Add your drawing preview</div></div>
+          </article>
+          <article class="project">
+            <div class="project-art"><span>⬡</span></div>
+            <div class="project-body"><h3>3D Model Collection</h3><p>Mechanical parts, assemblies and personal modelling projects.</p><div class="placeholder">Portfolio entry · Add rendered model images</div></div>
+          </article>
+          <article class="project">
+            <div class="project-art"><span>◈</span></div>
+            <div class="project-body"><h3>Unity Game Experiments</h3><p>Small prototypes, gameplay ideas and development progress.</p><div class="placeholder">Portfolio entry · Add gameplay screenshots or videos</div></div>
+          </article>
+          <article class="project">
+            <div class="project-art"><span>✳</span></div>
+            <div class="project-body"><h3>Personal Creations</h3><p>Other ideas, experiments and things made just for fun.</p><div class="placeholder">Portfolio entry · Add your own project details</div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">The journey</div><h2>Always building, always learning.</h2></div>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>01</strong><span>Start with an idea</span></div>
+          <div class="stat"><strong>02</strong><span>Design and experiment</span></div>
+          <div class="stat"><strong>03</strong><span>Build and refine</span></div>
+          <div class="stat"><strong>∞</strong><span>Keep learning</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-box">
+          <div><div class="eyebrow">Contact</div><h2>Have an idea<br>to work on?</h2><p>I'm always happy to connect with fellow makers, designers and developers. Add your preferred contact details below to make this section live.</p></div>
+          <div class="contact-links">
+            <a class="contact-link" href="mailto:your.email@example.com">✉ &nbsp; your.email@example.com</a>
+            <a class="contact-link" href="#" onclick="return false">◎ &nbsp; LinkedIn profile — add your link</a>
+            <a class="contact-link" href="#" onclick="return false">◇ &nbsp; GitHub / ArtStation — add your link</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><span>© <span id="year"></span> MijunWorkshop. Built with curiosity.</span><span>Design · Model · Create</span></div></footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+  </script>
+</body>
+</html>
